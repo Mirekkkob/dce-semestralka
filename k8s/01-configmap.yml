@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+data:
+  POSTGRES_USER: "user"
+  POSTGRES_PASSWORD: "password"
+  #reaalne by se heslo davalo do secret, ale pro ucely tohoto cviceni jsem si to dovolil nechat takhle.
+  POSTGRES_DB: "mydatabase"

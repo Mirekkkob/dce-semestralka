@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgresqldb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgresqldb
+  template:
+    metadata:
+      labels:
+        app: postgresqldb
+    spec:
+      containers:
+        - name: postgresqldb
+          image: postgres:18
+          ports:
+            - containerPort: 5432
+          envFrom:    #nacte vsechny udaje o prihlaseni najednou
+            - configMapRef:
+                name: postgres-config
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: pgdata
+          persistentVolumeClaim:
+            claimName: postgres-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgresqldb
+spec:
+  type: ClusterIP #zajisti, ze se k databazi dostanou pouze ostatni pody
+  selector:
+    app: postgresqldb
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
